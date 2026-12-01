@@ -8,7 +8,7 @@
     "url": "https://github.com/thatmikefam"
   },
   "license": "MIT",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "repository": "https://github.com/thatmikefam/thatmikefam-setup",
   "supportUrl": "https://github.com/thatmikefam/thatmikefam-setup/issues",
   "documentationUrl": "https://github.com/thatmikefam/thatmikefam-setup#readme"
