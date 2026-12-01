@@ -32,7 +32,7 @@ Tell the user which mode you're in, in one line.
 Ask these together, nothing else:
 1. What's the website address?
 2. What is the site built on? (Wix, Squarespace, Shopify, WordPress, Webflow, GoDaddy's website builder, custom-built, or "I don't know")
-3. Which Google account should own this? Recommend an account the business controls, never an employee's or a web designer's personal Gmail.
+3. Which Google account should own this? Recommend an account the business controls, never an employee's or a web designer's personal Gmail. Many owners aren't sure they have one. Check first: if the business email runs on Google (look up the domain's MX records the same way as Step 1; a record ending in `google.com` means Google Workspace), that email is already a Google account. If they have none, they can create a free Google account with their existing business email at accounts.google.com (choose to use their current email address instead of a new Gmail). They create it and sign in themselves.
 4. Can they log in to where they bought the domain? If not, you'll still do every step that doesn't need it, and write the exact message to send to whoever can.
 
 Do not ask where the DNS is managed. Step 1 finds it.
@@ -41,7 +41,7 @@ Do not ask where the DNS is managed. Step 1 finds it.
 
 The DNS record has to go wherever the domain's nameservers point. That is usually where the domain was bought, but not always.
 
-1. Look up the nameservers: `https://dns.google/resolve?name=DOMAIN&type=NS` (replace DOMAIN with the bare domain, like `example.com`). If you have a web fetch tool, fetch it yourself. Otherwise, in drive mode open it, and in guide mode ask the user to open that link and paste or screenshot what it shows. Use the same method for every lookup in this skill.
+1. Look up the nameservers: `https://dns.google/resolve?name=DOMAIN&type=NS` (replace DOMAIN with the bare domain, like `example.com`). If you have a web fetch tool, fetch it yourself. Otherwise, in drive mode open it, and in guide mode ask the user to open that link and paste or screenshot what it shows. Use the same method for every lookup in this skill. Only trust the raw JSON (it starts with `{"Status":`). If a tool hands back a summary instead of the raw text, don't trust it: open the link in the browser and read the page text, or ask for a screenshot. In testing, a summarized fetch reported a mail server as a TXT record.
 2. Match the nameserver names to a provider with `references/dns-providers.md`. If none match, show the user the nameserver names and ask where they log in to manage the domain.
 3. Look up the existing TXT records the same way (`type=TXT`) and note any `google-site-verification=` record already there and any `v=spf1` record. You'll need both in Step 3.
 
@@ -61,8 +61,8 @@ A leftover "noindex" tag tells Google to skip the site. Developers often leave i
 
 ## Step 3: Verify the domain in Search Console
 
-1. Go to `https://search.google.com/search-console`, choose **Add property**, choose **Domain**, and enter the bare domain (no `https://`, no `www`).
-2. If Search Console offers to verify through the domain provider automatically, use that. The user signs in to the provider in the window that opens.
+1. Go to `https://search.google.com/search-console`, choose **Add property** (on a brand-new account it says **Add a website**), choose **Domain**, and enter the bare domain (no `https://`, no `www`).
+2. If Search Console names the provider and offers **Start verification**, use it. Get the user's OK first: it asks them to sign in to the provider and authorize Google to add one record. On the provider's approval screen, read the record it lists and run `references/dns-rules.md` on it before the user clicks Authorize. If the window doesn't bring them back to Search Console afterward, open the property and click **Verify your ownership**; it verifies on its own once the record is live. Then do the proof checks in 7 and 9.
 3. Otherwise, copy the TXT value Search Console shows. It starts with `google-site-verification=`.
 4. Open the DNS settings at the provider from Step 1. Use `references/dns-providers.md` for what to type in the name (host) field there.
 5. Read every existing record on screen and run `references/dns-rules.md`. Stop if any check fails.
