@@ -2,17 +2,17 @@
 
 Where the sitemap usually is, how GA4 gets installed, and where a noindex setting usually hides, per platform. Always confirm on the live site and the user's screen. If a row says "to verify," treat it as unknown and work from the screen.
 
-<!-- DRAFT: every row must be checked against the platform's own help page and tested before release. -->
+Every row says how much it has been checked: **Tested** (a full run on a real site), or **From docs** (the platform's own help pages, checked Dec 1, 2026). When a help page and the screen disagree, the screen wins.
 
-| Platform | Usual sitemap | How GA4 gets installed | Where "hide from search" lives | Tested |
+| Platform | Usual sitemap | How GA4 gets installed | Where "hide from search" lives | Checked |
 |---|---|---|---|---|
-| WordPress | `/wp-sitemap.xml` (built in), or `/sitemap_index.xml` with an SEO plugin | A plugin such as Google's Site Kit, or code in the site header | Settings > Reading > "Discourage search engines from indexing this site" | No |
-| Shopify | `/sitemap.xml` | to verify | to verify | No |
-| Squarespace | `/sitemap.xml` | to verify | to verify | No |
-| Wix | `/sitemap.xml` | to verify | to verify | No |
-| Webflow | `/sitemap.xml` (when turned on) | to verify | to verify | No |
-| GoDaddy website builder | to verify | to verify | to verify | No |
-| Custom-built: Next.js (App Router), often hosted on Vercel | `/sitemap.xml`, usually made by `app/sitemap.ts` (check robots.txt for the `Sitemap:` line) | The `GoogleAnalytics` component from `@next/third-parties` in the root layout (below) | The `robots` setting in the root layout's `metadata`, often switched by an environment variable | Yes, Dec 1, 2026 (on a Vercel preview deployment) |
+| WordPress | `/wp-sitemap.xml` (built in), or `/sitemap_index.xml` with an SEO plugin | A plugin such as Google's Site Kit, or code in the site header | Settings > Reading > "Discourage search engines from indexing this site". If that box is already off but robots.txt still blocks the site, an SEO plugin's settings or a real robots.txt file on the server is the likely cause: ask whoever manages the site | No |
+| Shopify | `/sitemap.xml` (won't load while the store is in private mode) | The **Google & YouTube** sales channel: connect a GA4 property from the list. No field for pasting a G- ID | Whole store: Online Store > Preferences > **Private mode**. Single pages or products: the **SEO Hidden** setting | From docs |
+| Squarespace | `/sitemap.xml` (won't load while the site is private or password protected) | **Developer tools** > **External API keys** > "Google Analytics account number": paste the G- ID | Whole site: Settings > **Crawlers** > "Block Search engine crawlers" (this changes robots.txt). Single page: the page's SEO tab > "Hide page from search results" (this adds noindex) | From docs |
+| Wix | `/sitemap.xml` | **Marketing Integrations** > **Google Tag**: paste the G- ID. Needs a Premium plan and a connected domain | SEO settings > "Let search engines index your site" toggle | From docs |
+| Webflow | `/sitemap.xml` once "Auto-generate sitemap" is on in Site settings > SEO | Site settings > **Integrations** > Google Analytics > "Measurement ID": paste the G- ID, then publish | Single page: Page settings > "Sitemap indexing" off (adds noindex). Whole site: no toggle, only a robots.txt rule in Site settings > SEO | From docs |
+| GoDaddy website builder | Not in their docs: check robots.txt and `/sitemap.xml` | Edit Website > **Settings** > **Google Analytics** > "Tracking ID". Their docs don't say whether it takes a G- ID, so check the screen | Their docs say a site can't be hidden, only unpublished | From docs |
+| Custom-built: Next.js (App Router), often hosted on Vercel | `/sitemap.xml`, usually made by `app/sitemap.ts` (check robots.txt for the `Sitemap:` line) | The `GoogleAnalytics` component from `@next/third-parties` in the root layout (below) | The `robots` setting in the root layout's `metadata`, often switched by an environment variable | Tested Dec 1, 2026 (on a Vercel preview deployment) |
 | Custom-built: anything else | ask the developer | write the developer a message with the install code | ask the developer | n/a |
 
 ## Notes per platform

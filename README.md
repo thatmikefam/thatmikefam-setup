@@ -55,7 +55,7 @@ The skill has no server of its own and sends nothing to @thatmikefam. Claude wor
 
 ## Tested on
 
-Each domain provider and website platform is marked tested only after a full run on a real account. See `skills/get-found-on-google/references/` for the current list.
+Each domain provider and website platform in `skills/get-found-on-google/references/` is labeled one of two ways: **Tested** means a full run on a real account, and **From docs** means it follows that company's own help pages but hasn't been run yet. As of v0.3.0, Cloudflare, Squarespace Domains and a Next.js site on Vercel are tested. Found a screen that doesn't match? Open an issue on this repo.
 
 ## License
 

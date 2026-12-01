@@ -18,7 +18,11 @@ The verification record goes on the root of the domain, the bare `example.com`.
 ## 3. A CNAME record on the root
 
 A name that has a CNAME record can't hold other records.
-- If the root (`@`) already has a CNAME record: STOP. Don't remove it, because it may be what keeps the website online. Explain this and offer the other route: verify a URL-prefix property in Search Console with the HTML tag method or through Google Analytics, which needs no DNS record.
+- If the root (`@`) already has a CNAME record: STOP. Don't remove it, because it may be what keeps the website online. Explain this and offer the other route, which needs no DNS record:
+  1. Open the site and note the exact address it ends up on, including `https://` and whether it has `www`. That exact address is what gets verified.
+  2. In Search Console, choose **Add property**, then **URL prefix**, and enter that address.
+  3. If GA4 is already on the site and the user has Editor access to it, choose the **Google Analytics** method. Otherwise choose **HTML tag**: Google gives a `<meta name="google-site-verification" ...>` tag that goes in the site's header. Use the platform's own setting for this from its official help page, or write the message for the developer. Don't guess where it goes.
+  4. Steps 4 to 6 work the same with this property. It only covers pages under that exact address, so note **URL-prefix property** on the receipt.
 
 ## 4. Old Google verification records
 

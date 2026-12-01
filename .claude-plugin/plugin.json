@@ -1,7 +1,7 @@
 {
   "name": "thatmikefam-setup",
   "displayName": "The Setup Kit by @thatmikefam",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Free skills that do the marketing setup most businesses skip. First up: get a website found on Google, with proof each step worked.",
   "author": { "name": "Mike Famiglietti", "url": "https://github.com/thatmikefam" },
   "license": "MIT"
