@@ -53,6 +53,8 @@ Copy the `skills/get-found-on-google` folder into `~/.claude/skills/`, start Cla
 
 The skill has no server of its own and sends nothing to @thatmikefam. Claude works inside your own Google, domain and website accounts after you sign in, and it looks up your domain's public DNS records through Google Public DNS (dns.google) to check its work.
 
+Full details are in the [privacy policy](PRIVACY.md).
+
 ## Tested on
 
 Each domain provider and website platform in `skills/get-found-on-google/references/` is labeled one of two ways: **Tested** means a full run on a real account, and **From docs** means it follows that company's own help pages but hasn't been run yet. As of v0.3.0, Cloudflare, Squarespace Domains and a Next.js site on Vercel are tested. Found a screen that doesn't match? Open an issue on this repo.
