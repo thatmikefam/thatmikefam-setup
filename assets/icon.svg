@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- The Setup Kit by @thatmikefam: Caution Yellow ground, Ink magnifying glass with a check mark -->
-  <rect width="512" height="512" rx="96" fill="#FFD60A"/>
-  <circle cx="220" cy="220" r="118" fill="none" stroke="#0E0E0E" stroke-width="44"/>
-  <line x1="306" y1="306" x2="410" y2="410" stroke="#0E0E0E" stroke-width="56" stroke-linecap="round"/>
-  <polyline points="160,222 204,266 284,178" fill="none" stroke="#0E0E0E" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
