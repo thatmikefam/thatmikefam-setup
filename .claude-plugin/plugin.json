@@ -11,5 +11,16 @@
   "icon": "./.claude-plugin/icon.png",
   "repository": "https://github.com/thatmikefam/thatmikefam-setup",
   "supportUrl": "https://github.com/thatmikefam/thatmikefam-setup/issues",
-  "documentationUrl": "https://github.com/thatmikefam/thatmikefam-setup#readme"
+  "documentationUrl": "https://github.com/thatmikefam/thatmikefam-setup#readme",
+  "keywords": [
+    "search console",
+    "google analytics",
+    "ga4",
+    "sitemap",
+    "website setup",
+    "dns",
+    "small business",
+    "marketing",
+    "seo"
+  ]
 }
