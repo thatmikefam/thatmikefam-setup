@@ -47,6 +47,7 @@ Copy the `skills/get-found-on-google` folder into `~/.claude/skills/`, start Cla
 - Edit or delete any existing DNS record. It only adds the one record Google needs.
 - Touch your email settings.
 - Save anything without asking you first.
+- Add Google Analytics, which uses cookies, without telling you first and asking how you want that handled.
 
 ## What it sends where
 
